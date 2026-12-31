@@ -1,15 +1,26 @@
 {
   "name": "portfolio_mike",
   "version": "1.0.0",
-  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "author": "Mikeedralin",
   "license": "ISC",
   "description": "",
   "dependencies": {
     "aos": "^3.0.0-beta.6",
-    "motion": "^12.23.0"
+    "lucide-react": "^1.98.0",
+    "motion": "^12.23.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
   }
 }
