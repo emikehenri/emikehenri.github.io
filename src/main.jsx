@@ -50,7 +50,6 @@ const emptyProject = {
 }
 
 function App() {
-  const isDeveloper = import.meta.env.DEV
   const [projects, setProjects] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('mikefolio-projects')) || defaultProjects
@@ -220,17 +219,16 @@ function App() {
                 <p className="section-label">02 / Selected work</p>
                 <h2 className="mt-5 text-5xl font-medium tracking-[-0.055em] sm:text-7xl">Projects</h2>
               </div>
-              {isDeveloper && (
-                <button onClick={openCreate} className="group flex size-14 shrink-0 items-center justify-center rounded-full bg-[#d6ff45] text-[#09090b] transition-transform hover:rotate-90 sm:size-16" aria-label="Add project">
-                  <Plus size={24} />
-                </button>
-              )}
+              <button onClick={openCreate} className="group flex size-14 shrink-0 items-center justify-center rounded-full bg-[#d6ff45] text-[#09090b] transition-transform hover:rotate-90 sm:size-16" aria-label="Add project">
+                <Plus size={24} />
+              </button>
             </div>
 
             {projects.length === 0 ? (
               <div className="grid min-h-72 place-items-center rounded-3xl border border-dashed border-white/15 text-center">
                 <div>
                   <p className="text-zinc-400">No projects yet.</p>
+                  <button onClick={openCreate} className="mt-4 text-sm font-semibold text-[#d6ff45]">Add your first project</button>
                 </div>
               </div>
             ) : (
@@ -248,11 +246,9 @@ function App() {
                       <span className="absolute left-5 top-5 rounded-full border border-white/10 bg-black/60 px-3 py-1.5 text-xs backdrop-blur-md">
                         0{index + 1}
                       </span>
-                      {isDeveloper && (
-                        <button onClick={() => openEdit(project)} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-black/70 backdrop-blur-md transition hover:bg-[#d6ff45] hover:text-black sm:opacity-0 sm:group-hover:opacity-100" aria-label={`Edit ${project.title}`}>
-                          <Pencil size={15} />
-                        </button>
-                      )}
+                      <button onClick={() => openEdit(project)} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-black/70 backdrop-blur-md transition hover:bg-[#d6ff45] hover:text-black sm:opacity-0 sm:group-hover:opacity-100" aria-label={`Edit ${project.title}`}>
+                        <Pencil size={15} />
+                      </button>
                     </div>
                     <div className="rounded-b-[22px] border border-t-0 border-white/8 p-6 sm:p-8">
                       <p className="mb-3 text-xs uppercase tracking-[0.16em] text-[#d6ff45]">{project.category || 'Web project'}</p>
